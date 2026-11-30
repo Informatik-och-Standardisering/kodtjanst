@@ -30,6 +30,9 @@ logger = logging.getLogger(__name__)
 
 RE_PATTERN = re.compile(r'\s+')
 
+def is_ajax(request):
+    return request.headers.get('x-requested-with') == 'XMLHttpRequest'
+
 def retur_alla_kodverk(url_parameter):
 
     queryset = Kodverk.objects.filter(status='Aktiv').values('id','titel_på_kodverk','syfte','länk','kodverk_variant')
@@ -160,7 +163,7 @@ def kodverk_sok(request):
     url_parameter = request.GET.get("q")
     filter = request.GET.get("filter")
 
-    if request.is_ajax():
+    if is_ajax(request):
         
         if url_parameter == '*all':
             queryset = retur_alla_kodverk(url_parameter)
@@ -264,7 +267,7 @@ def return_komplett_metadata(request, kodverk_id):
 
 def kodverk_komplett_metadata(request, kodverk_id):
     
-    if request.is_ajax():
+    if is_ajax(request):
         
         template_context = return_komplett_metadata(request, kodverk_id)
         return render(request, "kodverk_komplett_metadata.html", context=template_context)
@@ -280,7 +283,7 @@ def return_kodtext_as_json(request):
 
     url_parameter = request.GET.get("q")
     
-    if (request.is_ajax()) or (request.method == 'GET'):
+    if (is_ajax(request)) or (request.method == 'GET'):
     
         kodtext = Kodtext.objects.filter(kodverk_id=int(url_parameter))
                
@@ -316,7 +319,7 @@ def return_file_of_kodverk_and_kodtext(request, kodverk_id):
                                    Ingen fil hittades med inskickat siffran.
                                    </div>''')
     
-    if (request.is_ajax()) or (request.method == 'GET'):
+    if (is_ajax(request)) or (request.method == 'GET'):
 
         
         output_memory_file = BytesIO()
@@ -467,7 +470,7 @@ def kodverk_verify_comment(request):
     
     elif request.method == 'POST':
         
-        form_id = request.get_raw_uri().split('=')[-1]
+        form_id = request.GET.get('value')
         
         if form_id == "comment":
             print('processing comment form', form_id)

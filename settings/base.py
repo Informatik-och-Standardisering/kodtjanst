@@ -41,9 +41,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'kodtjanst',
     'crispy_forms',
+    'crispy_bootstrap4',
     'django_extensions',
     'data_wizard',
-    'data_wizard.sources',
+    'kodtjanst.apps.DataWizardSourcesConfig',
     'simple_history',
 ]
 
@@ -81,6 +82,7 @@ TEMPLATES = [
     },
 ]
 
+CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap4'
 CRISPY_TEMPLATE_PACK = 'bootstrap4'
 
 # DATA_WIZARD = {
@@ -139,7 +141,7 @@ TIME_ZONE = 'Europe/Stockholm'
 
 USE_I18N = True
 
-USE_L10N = False
+FORMAT_MODULE_PATH = 'settings.formats'
 
 USE_TZ = True
 
