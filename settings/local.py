@@ -14,15 +14,37 @@ logger = logging.getLogger(__name__)
 #    }
 #}
 
+#DATABASES = {
+#    'default': {
+#        'ENGINE': 'django.db.backends.mysql',
+#        'NAME': 'vgrinfor_kolli_backup',
+#        'USER': 'vgrinfor_admin',
+#        'PASSWORD': 'YqvyYGm5cJMLmzt',
+#        'HOST': 'suijin.oderland.com',   # Or an IP Address that your DB is hosted on
+#        'PORT': '3306',
+#        #'DEFAULT-CHARACTER-SET' : 'utf8',
+#        'OPTIONS': {
+#            # Tell MySQLdb to connect with 'utf8mb4' character set
+#            'charset': 'utf8mb4',
+#            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+#        },
+#        # Tell Django to build the test database with the 'utf8mb4' character set
+#        'TEST': {
+#            'CHARSET': 'utf8mb4',
+#            'COLLATION': 'utf8mb4_unicode_ci',
+#        }
+#    }
+#}
+
+# Local MySQL in Docker (compose project kodtjanst-mysql, outside the repo)
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql', 
-        'NAME': 'vgrinfor_kolli_backup',
-        'USER': 'vgrinfor_admin',
-        'PASSWORD': 'YqvyYGm5cJMLmzt',
-        'HOST': 'suijin.oderland.com',   # Or an IP Address that your DB is hosted on
-        'PORT': '3306',
-        #'DEFAULT-CHARACTER-SET' : 'utf8',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'kodtjanst',
+        'USER': 'kodtjanst',
+        'PASSWORD': 'kodtjanst_local',
+        'HOST': '127.0.0.1',
+        'PORT': '3307',
         'OPTIONS': {
             # Tell MySQLdb to connect with 'utf8mb4' character set
             'charset': 'utf8mb4',
