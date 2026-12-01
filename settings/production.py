@@ -1,4 +1,5 @@
 from .base import *
+import os
 
 DEBUG=False
 
@@ -6,8 +7,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql', 
         'NAME': 'vgrinfor_kolli',
-        'USER': 'vgrinfor_admin',
-        'PASSWORD': 'YqvyYGm5cJMLmzt',
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
         'HOST': 'localhost',   # Or an IP Address that your DB is hosted on
         'PORT': '3306',
         #'DEFAULT-CHARACTER-SET' : 'utf8',
