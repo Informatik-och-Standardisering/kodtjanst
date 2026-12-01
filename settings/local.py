@@ -1,6 +1,8 @@
 from .base import *
-import os 
+import os
 import logging
+
+SECRET_KEY = '7_uuw#j!3c_suw6i28je4+4_q^y#nzwca#_xxr%hjj0%kah=3c'
 
 logger = logging.getLogger(__name__)
 
